@@ -114,19 +114,18 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .custom{display:flex;align-items:center;gap:6px;font-size:16px}
 .custom input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.custom select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .beer.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .beer[hidden]{display:none}
 footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 48px;color:var(--mute);font-size:15px;display:grid;gap:6px}
 </style>
 <section class="support" id="support">
   <h2>🍺 Buy me a beer</h2>
-  <p>This shelf is free and always will be. If it saved you a few hundred rand on textbooks, a small tip helps cover my university fees. Pick any amount from R10. Every cent goes to fees, and I will say so when the fees are paid.</p>
-  <div class="amts" role="group" aria-label="Choose an amount in rand">
-    <button class="chip" data-amt="20" aria-pressed="true">R20</button>
-    <button class="chip" data-amt="50" aria-pressed="false">R50</button>
-    <button class="chip" data-amt="100" aria-pressed="false">R100</button>
-    <button class="chip" data-amt="200" aria-pressed="false">R200</button>
-    <label class="custom" for="amt">Other R <input id="amt" type="number" inputmode="numeric" min="10" step="1" placeholder="amount"></label>
+  <p>This shelf is free and always will be. If it saved you a few hundred rand on textbooks, a small tip helps cover my university fees. Pick any amount, in rand, dollars, euros or pounds. Every cent goes to fees, and I will say so when the fees are paid.</p>
+  <div class="amts" role="group" aria-label="Choose a currency and amount">
+    <label class="custom" for="cur">Currency <select id="cur"><option value="ZAR">ZAR (R)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
+    <span class="amts" id="chips" style="gap:10px"></span>
+    <label class="custom" for="amt">Other <span id="sym">R</span> <input id="amt" type="number" inputmode="numeric" min="10" step="1" placeholder="amount"></label>
   </div>
   <div class="amts" style="margin-top:14px">
     <a class="beer" id="pay" href="#support">Buy me a beer · R20</a>
@@ -151,7 +150,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 48px;colo
 const PAY_LINK = "";
 const PAY_MODE = "snapscan";
 const CAMPAIGN_URL = "https://www.backabuddy.co.za/campaign/university-fees~201";
-const MIN_AMOUNT = 10;
+// PAYPAL_ME: your PayPal.Me name (the part after paypal.me/). Used for USD, EUR and GBP, and for ZAR when PAY_LINK is empty.
+const PAYPAL_ME = "";
 
 const M = "https://www.marxists.org/archive/";
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
@@ -269,38 +269,58 @@ document.querySelectorAll(".lv").forEach(b=>b.addEventListener("click",()=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="/" && document.activeElement.tagName!=="INPUT"){e.preventDefault(); $("#q").focus();}
 });
-let amount = 20;
+const CURS = {
+  ZAR:{sym:"R", presets:[20,50,100,200], min:10},
+  USD:{sym:"$", presets:[5,10,20,50], min:1},
+  EUR:{sym:"€", presets:[5,10,20,50], min:1},
+  GBP:{sym:"£", presets:[5,10,20,50], min:1}
+};
+let cur = "ZAR", amount = 20;
 function payHref(){
-  if(!PAY_LINK) return "#support";
-  if(PAY_MODE !== "snapscan") return PAY_LINK;
-  return PAY_LINK + (PAY_LINK.includes("?") ? "&" : "?") + "amount=" + Math.round(amount*100) + "&id=redshelf";
+  if(cur === "ZAR" && PAY_LINK){
+    if(PAY_MODE !== "snapscan") return PAY_LINK;
+    return PAY_LINK + (PAY_LINK.includes("?") ? "&" : "?") + "amount=" + Math.round(amount*100) + "&id=redshelf";
+  }
+  if(PAYPAL_ME) return "https://www.paypal.me/" + encodeURIComponent(PAYPAL_ME) + "/" + amount + cur;
+  return "";
+}
+function renderChips(){
+  const c = CURS[cur];
+  $("#sym").textContent = c.sym;
+  $("#amt").value = "";
+  $("#amt").min = c.min;
+  amount = c.presets[0];
+  $("#chips").innerHTML = c.presets.map((v,i)=>'<button class="chip" data-amt="'+v+'" aria-pressed="'+(i===0)+'">'+c.sym+v+'</button>').join("");
+  document.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+    amount = Number(ch.dataset.amt);
+    document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===ch));
+    $("#amt").value = "";
+    updatePay();
+  }));
 }
 function updatePay(){
-  const ok = Number.isFinite(amount) && amount >= MIN_AMOUNT;
+  const c = CURS[cur];
+  const ok = Number.isFinite(amount) && amount >= c.min;
   const a = $("#pay");
-  a.textContent = ok ? "Buy me a beer · R" + amount : "Minimum R" + MIN_AMOUNT;
+  const href = ok ? payHref() : "";
+  a.textContent = ok ? "Buy me a beer · " + c.sym + amount : "Minimum " + c.sym + c.min;
   a.setAttribute("aria-disabled", String(!ok));
   a.style.opacity = ok ? "1" : ".5";
-  a.href = ok ? payHref() : "#support";
-  if(PAY_LINK && ok){a.target = "_blank"; a.rel = "noopener";}
-  $("#paynote").textContent = PAY_LINK ? "Opens a secure payment page. No account needed." : "Payment link coming soon.";
+  a.href = href || "#support";
+  if(href){a.target = "_blank"; a.rel = "noopener";} else {a.removeAttribute("target");}
+  $("#paynote").textContent = href ? "Opens a secure payment page." : (ok ? "Payment link coming soon." : "");
 }
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
-  amount = Number(c.dataset.amt);
-  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===c));
-  $("#amt").value = "";
-  updatePay();
-}));
+$("#cur").addEventListener("change", e=>{cur = e.target.value; renderChips(); updatePay();});
 $("#amt").addEventListener("input", e=>{
-  const v = Math.floor(Number(e.target.value));
+  amount = Math.floor(Number(e.target.value));
   document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
-  amount = v;
   updatePay();
 });
 $("#pay").addEventListener("click", e=>{ if($("#pay").getAttribute("aria-disabled")==="true") e.preventDefault(); });
 if(CAMPAIGN_URL){
   const c = $("#campaign"); c.hidden = false; c.href = CAMPAIGN_URL; c.target = "_blank"; c.rel = "noopener";
 }
+renderChips();
 updatePay();
 render();
 </script>
