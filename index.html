@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Shelf</title>
+<meta name="description" content="Free socialist reading lists, YouTube channels and legal free book sources, from beginner to advanced. No sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: paper background, ink text, one strong red. Sidebar + content directory, like a tool index. */
+:root{--bg:#f3efe6;--card:#fbf9f4;--ink:#1d1a17;--mute:#6b645a;--line:#ddd6c8;--red:#b3261e;--red-ink:#fff;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#201d1a;--ink:#f1ece2;--mute:#a39b8e;--line:#34302a;--red:#e2574c;--red-ink:#1a0806;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--card:#201d1a;--ink:#f1ece2;--mute:#a39b8e;--line:#34302a;--red:#e2574c;--red-ink:#1a0806;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 16px;max-width:1200px;margin:0 auto}
+.logo{font:800 22px var(--display);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:14px;height:22px;background:var(--red);display:inline-block;border-radius:2px 2px 2px 2px;transform:skewX(-8deg)}
+.search{flex:1;min-width:0}
+.search input{width:100%;font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.beer{background:var(--red);color:var(--red-ink);font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap;font-size:16px}
+.beer:hover{filter:brightness(1.08)}
+@media (max-width:560px){.beer span{display:none}.logo{font-size:19px}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top"><i></i>Red Shelf</a>
+    <div class="search"><input id="q" type="search" placeholder="Search books, channels, sites" aria-label="Search the shelf" autocomplete="off"></div>
+    <a class="beer" href="#support" data-donate>🍺<span> Buy me a beer</span></a>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px}
+.side{position:sticky;top:67px;align-self:start;padding:24px 0;display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:16px}
+.side a:hover,.side a.on{background:var(--card);box-shadow:inset 3px 0 0 var(--red)}
+.side small{color:var(--mute);font-variant-numeric:tabular-nums}
+.side h4{margin:16px 12px 4px;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:820px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;flex-direction:row;overflow-x:auto;padding:12px 0;gap:6px;scrollbar-width:thin}
+ .side a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+ .side h4{display:none}
+}
+</style>
+<div class="wrap" id="top">
+<nav class="side" id="side" aria-label="Categories"></nav>
+<main>
+
+<style>
+.hero{padding:36px 0 20px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:15ch}
+.hero p{max-width:60ch;color:var(--mute);margin:14px 0 0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{font-size:15px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;align-items:center}
+.levels span{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.lv{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lv[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="hero">
+  <h1>Read the theory. Watch the lectures. Pay for none of it.</h1>
+  <p>A free shelf of socialist reading lists, YouTube channels and legal book sources, sorted from beginner to advanced. Built by a South African student, for students everywhere. Start anywhere.</p>
+  <div class="pills"><span class="pill">No sign-up</span><span class="pill">No tracking</span><span class="pill">Free sources only</span><span class="pill" id="total"></span></div>
+  <div class="levels" role="group" aria-label="Filter by level"><span>Level</span>
+    <button class="lv" data-l="all" aria-pressed="true">All</button>
+    <button class="lv" data-l="1" aria-pressed="false">Beginner</button>
+    <button class="lv" data-l="2" aria-pressed="false">Intermediate</button>
+    <button class="lv" data-l="3" aria-pressed="false">Advanced</button>
+  </div>
+</section>
+
+<style>
+.sec{padding:28px 0 8px;scroll-margin-top:70px}
+.sec h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.sec .desc{color:var(--mute);margin:4px 0 16px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--red)}
+.card b{font:600 17px/1.25 var(--body)}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
+.meta{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:6px;font-size:13px;color:var(--mute)}
+.tag{font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.tag.l1{color:#1f7a45;border-color:#1f7a45}
+.tag.l2{color:#9a6a00;border-color:#9a6a00}
+.tag.l3{color:var(--red);border-color:var(--red)}
+.empty{display:none;padding:40px 0;color:var(--mute)}
+</style>
+<div id="sections"></div>
+<p class="empty" id="empty">Nothing matches that search. Try a shorter word.</p>
+
+<style>
+.support{margin:48px 0 24px;padding:28px;border:2px solid var(--ink);border-radius:16px;background:var(--card);scroll-margin-top:70px}
+.support h2{font-size:30px;font-weight:800}
+.support p{max-width:58ch;margin:10px 0 16px}
+.amts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.chip{font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.custom{display:flex;align-items:center;gap:6px;font-size:16px}
+.custom input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.beer.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.beer[hidden]{display:none}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 48px;color:var(--mute);font-size:15px;display:grid;gap:6px}
+</style>
+<section class="support" id="support">
+  <h2>🍺 Buy me a beer</h2>
+  <p>This shelf is free and always will be. If it saved you a few hundred rand on textbooks, a small tip helps cover my university fees. Pick any amount from R10. Every cent goes to fees, and I will say so when the fees are paid.</p>
+  <div class="amts" role="group" aria-label="Choose an amount in rand">
+    <button class="chip" data-amt="20" aria-pressed="true">R20</button>
+    <button class="chip" data-amt="50" aria-pressed="false">R50</button>
+    <button class="chip" data-amt="100" aria-pressed="false">R100</button>
+    <button class="chip" data-amt="200" aria-pressed="false">R200</button>
+    <label class="custom" for="amt">Other R <input id="amt" type="number" inputmode="numeric" min="10" step="1" placeholder="amount"></label>
+  </div>
+  <div class="amts" style="margin-top:14px">
+    <a class="beer" id="pay" href="#support">Buy me a beer · R20</a>
+    <a class="beer ghost" id="campaign" href="#support" hidden>Help with my fees</a>
+    <span class="note" id="paynote">Payment link coming soon.</span>
+  </div>
+</section>
+
+<footer>
+  <div><b>Red Shelf</b>. Nothing leaves your device. No accounts, no cookies, no tracking.</div>
+  <div>Every link points to a free or legal source. Spotted a dead link or have a suggestion? Message me on the platform where you found this page.</div>
+</footer>
+</main>
+</div>
+
+<script>
+// PAYMENT SETUP. Never put bank account numbers in this file: the repository is public.
+// PAY_LINK: your payment link from SnapScan, PayFast or similar. While empty, the button stays on this page.
+// PAY_MODE: "snapscan" adds the chosen amount (in cents) to the link. "link" opens the link as it is and the
+//           visitor picks the amount on the provider's page.
+// CAMPAIGN_URL: optional fee campaign link (for example BackaBuddy). Shows a second button when set.
+const PAY_LINK = "";
+const PAY_MODE = "snapscan";
+const CAMPAIGN_URL = "https://www.backabuddy.co.za/campaign/university-fees~201";
+const MIN_AMOUNT = 10;
+
+const M = "https://www.marxists.org/archive/";
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+
+const CATS = [
+ {id:"books", name:"Start reading", group:"Start here", desc:"Core texts, mostly free on the Marxists Internet Archive. Each level builds on the one before."},
+ {id:"video", name:"YouTube and video", group:"Start here", desc:"Channels and lecture series. Links open a YouTube search so they never go stale."},
+ {id:"imp", name:"Imperialism and neoliberalism", group:"Empire and conflict", desc:"How privatisation, debt and structural adjustment extend older colonial patterns of extraction."},
+ {id:"conflict", name:"Conflict and extraction", group:"Empire and conflict", desc:"Reporting and research on Palestine, Sudan, DR Congo, Nigeria and Cameroon. Read several sources and check claims."},
+ {id:"sa", name:"South Africa and apartheid", group:"Local and economics", desc:"Apartheid history, current debate and research on inequality."},
+ {id:"econ", name:"Economics, differently", group:"Local and economics", desc:"Heterodox and critical economics for people who sit through standard textbooks."},
+ {id:"get", name:"Where to get books free", group:"Get books", desc:"Legal sources only: public domain, open access, author-approved and library lending."}
+];
+
+const ITEMS = [
+ // books
+ {c:"books",l:1,n:"The Communist Manifesto",d:"Marx and Engels, 1848. About 40 pages and the place most people begin.",u:M+"marx/works/1848/communist-manifesto/"},
+ {c:"books",l:1,n:"Why Socialism?",d:"Albert Einstein's 1949 essay. Short, plain and surprisingly readable.",u:"https://monthlyreview.org/2009/05/01/why-socialism/"},
+ {c:"books",l:1,n:"Socialism: Utopian and Scientific",d:"Engels' own short introduction to the ideas behind the Manifesto.",u:M+"marx/works/1880/soc-utop/"},
+ {c:"books",l:1,n:"Wage Labour and Capital",d:"Marx explains wages, profit and exploitation to workers in simple terms.",u:M+"marx/works/1847/wage-labour/"},
+ {c:"books",l:1,n:"Value, Price and Profit",d:"A lecture to trade unionists. The best short route into Marx's economics.",u:M+"marx/works/1865/value-price-profit/"},
+ {c:"books",l:2,n:"Reform or Revolution",d:"Rosa Luxemburg on whether capitalism can be changed gradually.",u:M+"luxemburg/1900/reform-revolution/"},
+ {c:"books",l:2,n:"Imperialism, the Highest Stage of Capitalism",d:"Lenin on monopoly, finance and global inequality.",u:M+"lenin/works/1916/imp-hsc/"},
+ {c:"books",l:2,n:"The State and Revolution",d:"Lenin on what the state is and who it serves.",u:M+"lenin/works/1917/staterev/"},
+ {c:"books",l:2,n:"The Origin of the Family, Private Property and the State",d:"Engels on how property and class shaped society.",u:M+"marx/works/1884/origin-family/"},
+ {c:"books",l:2,n:"Capital, Volume I",d:"Marx's main work. Read Part 1 on the commodity first, then the chapters on the working day.",u:M+"marx/works/1867-c1/"},
+ {c:"books",l:3,n:"Economic and Philosophic Manuscripts of 1844",d:"Early Marx on alienation and labour.",u:M+"marx/works/1844/manuscripts/preface.htm"},
+ {c:"books",l:3,n:"Grundrisse",d:"Marx's rough notebooks for Capital. Dense and rewarding.",u:M+"marx/works/1857/grundrisse/"},
+ {c:"books",l:3,n:"Capital, Volumes II and III",d:"Circulation, profit rates and crisis.",u:M+"marx/works/1885-c2/"},
+ {c:"books",l:3,n:"The Accumulation of Capital",d:"Luxemburg's challenge to Marx on imperialism and growth.",u:M+"luxemburg/1913/accumulation-capital/"},
+ {c:"books",l:3,n:"Gramsci's Prison Notebooks",d:"Hegemony, civil society and why people consent to inequality.",u:M+"gramsci/"},
+ // video
+ {c:"video",l:1,n:"Democracy at Work",d:"Prof. Richard Wolff on capitalism, crises and worker co-ops. Start with Economic Update.",u:yt("Democracy at Work Richard Wolff")},
+ {c:"video",l:1,n:"Second Thought",d:"Short, clear explainers on socialism and political economy.",u:yt("Second Thought socialism")},
+ {c:"video",l:1,n:"Philosophy Tube",d:"Long, well-made essays on politics, ethics and ideology.",u:yt("Philosophy Tube")},
+ {c:"video",l:1,n:"Jacobin",d:"Interviews, short documentaries and explainers from the US left.",u:yt("Jacobin socialism explained")},
+ {c:"video",l:2,n:"Novara Media",d:"News and analysis from a British left perspective.",u:yt("Novara Media")},
+ {c:"video",l:2,n:"Noam Chomsky lectures",d:"Decades of talks on power, media and economics.",u:yt("Noam Chomsky lecture capitalism")},
+ {c:"video",l:2,n:"Rosa Luxemburg Stiftung talks",d:"Panels and lectures, including from its Southern Africa office.",u:yt("Rosa Luxemburg Stiftung Southern Africa")},
+ {c:"video",l:3,n:"David Harvey: Reading Capital",d:"Chapter-by-chapter video course on Capital, Volume I. Free on his site too.",u:"https://davidharvey.org/"},
+ {c:"video",l:3,n:"David Harvey: Anti-Capitalist Chronicles",d:"Ongoing talks on crisis theory and urban capitalism.",u:yt("David Harvey Anti-Capitalist Chronicles")},
+ {c:"video",l:3,n:"Michael Hudson on finance and debt",d:"Rent-seeking, debt and imperialism from a heterodox economist.",u:yt("Michael Hudson economist lecture")},
+ // sa
+ {c:"sa",l:1,n:"South African History Online",d:"The best free archive of local history, from colonialism to apartheid and after.",u:"https://www.sahistory.org.za/"},
+ {c:"sa",l:1,n:"Amandla!",d:"Magazine of social movements and left debate in South Africa.",u:"https://amandla.org.za/"},
+ {c:"sa",l:1,n:"Apartheid Museum",d:"Museum site with exhibitions and history on how apartheid worked and how it ended.",u:"https://www.apartheidmuseum.org/"},
+ // imperialism and neoliberalism
+ {c:"imp",l:1,n:"Neoliberalism explained (YouTube search)",d:"Short explainers on privatisation, deregulation and structural adjustment. Compare several before you pick one.",u:yt("neoliberalism explained structural adjustment")},
+ {c:"imp",l:2,n:"Neo-Colonialism, the Last Stage of Imperialism",d:"Kwame Nkrumah, 1965, on how formal independence can leave economic control abroad.",u:"https://www.marxists.org/subject/africa/nkrumah/neo-colonialism/index.htm"},
+ {c:"imp",l:2,n:"Tricontinental: Institute for Social Research",d:"Dossiers, studies and newsletters on imperialism and the Global South.",u:"https://thetricontinental.org/"},
+ {c:"imp",l:2,n:"Walter Rodney lectures (YouTube search)",d:"Talks drawing on How Europe Underdeveloped Africa.",u:yt("Walter Rodney How Europe Underdeveloped Africa lecture")},
+ {c:"imp",l:3,n:"Vijay Prashad talks (YouTube search)",d:"Lectures on imperialism, debt and the Global South.",u:yt("Vijay Prashad imperialism lecture")},
+ // conflict and extraction
+ {c:"conflict",l:1,n:"+972 Magazine",d:"Independent news and commentary on Israel and Palestine.",u:"https://www.972mag.com/"},
+ {c:"conflict",l:2,n:"Africa Is a Country",d:"Essays and commentary on African politics, culture and economics.",u:"https://africasacountry.com/"},
+ {c:"conflict",l:2,n:"Review of African Political Economy",d:"Analysis of African politics and economies. Search it for Sudan, Nigeria and Cameroon; it has run recent pieces on French imperialism in Cameroon.",u:"https://roape.net/"},
+ {c:"conflict",l:2,n:"Congo Research Group",d:"Bilingual reports, podcasts and blogs on political and security developments in DR Congo.",u:"https://www.congoresearchgroup.org/"},
+ {c:"conflict",l:2,n:"International Crisis Group CrisisWatch",d:"Monthly conflict tracker you can search by country. Use it to check dates and events.",u:"https://www.crisisgroup.org/"},
+ {c:"conflict",l:3,n:"Institute for Palestine Studies",d:"Publisher of the Journal of Palestine Studies and Jerusalem Quarterly.",u:"https://www.palestine-studies.org/"},
+ {c:"sa",l:2,n:"Rosa Luxemburg Stiftung Southern Africa",d:"Research and events on inequality and social movements in the region.",u:"https://rosalux.co.za/"},
+ {c:"sa",l:3,n:"Southern Centre for Inequality Studies (Wits)",d:"Research and working papers on inequality in South Africa and the Global South.",u:"https://www.wits.ac.za/scis/"},
+ // econ
+ {c:"econ",l:1,n:"Exploring Economics",d:"Free e-learning platform that compares schools of economic thought.",u:"https://exploring-economics.org/"},
+ {c:"econ",l:1,n:"Rethinking Economics",d:"Student-led network for pluralist economics, with reading lists.",u:"https://www.rethinkeconomics.org/"},
+ {c:"econ",l:2,n:"Monthly Review",d:"Independent socialist journal. Large free archive of articles.",u:"https://monthlyreview.org/"},
+ {c:"econ",l:2,n:"Economic Update",d:"Weekly show and podcast applying Marxian analysis to current events.",u:"https://www.democracyatwork.info/"},
+ {c:"econ",l:3,n:"Michael Roberts Blog",d:"Marxist economist writing on profit rates, crises and data.",u:"https://thenextrecession.wordpress.com/"},
+ // get
+ {c:"get",l:1,n:"Marxists Internet Archive",d:"Hundreds of authors, free, in many languages. Search it first.",u:"https://www.marxists.org/"},
+ {c:"get",l:1,n:"Internet Archive",d:"Borrow millions of books free with a free account.",u:"https://archive.org/"},
+ {c:"get",l:1,n:"Open Library",d:"Search any title and see which libraries and archives lend it.",u:"https://openlibrary.org/"},
+ {c:"get",l:1,n:"Project Gutenberg",d:"Public domain classics, free in every ebook format.",u:"https://www.gutenberg.org/"},
+ {c:"get",l:1,n:"Libby",d:"Borrow ebooks and audiobooks free with a public library card. Also check your university library for e-book access.",u:"https://libbyapp.com/"},
+ {c:"get",l:2,n:"Libcom Library",d:"Large free library of left-communist and anarchist texts and pamphlets.",u:"https://libcom.org/library"},
+ {c:"get",l:2,n:"Haymarket Books",d:"Independent left publisher. Check its free ebook offers and pay-what-you-can deals.",u:"https://www.haymarketbooks.org/"},
+ {c:"get",l:2,n:"LibriVox",d:"Free audiobooks of public domain works, read by volunteers.",u:"https://librivox.org/"},
+ {c:"get",l:2,n:"Standard Ebooks",d:"Carefully formatted public domain ebooks, free.",u:"https://standardebooks.org/"},
+ {c:"get",l:3,n:"Directory of Open Access Books",d:"Peer-reviewed academic books you can read for free.",u:"https://www.doabooks.org/"},
+ {c:"get",l:3,n:"OAPEN",d:"Open access scholarly books, including social science and economics.",u:"https://www.oapen.org/"},
+ {c:"get",l:3,n:"OpenUCT",d:"University of Cape Town's open repository of theses and papers.",u:"https://open.uct.ac.za/"}
+];
+const LV = {1:"Beginner",2:"Intermediate",3:"Advanced"};
+const $ = s => document.querySelector(s);
+let level = "all", term = "";
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function visible(it){
+  if(level!=="all" && String(it.l)!==level) return false;
+  if(term && !(it.n+" "+it.d).toLowerCase().includes(term)) return false;
+  return true;
+}
+function render(){
+  let shown = 0, html = "", side = "", lastGroup = "";
+  CATS.forEach(cat=>{
+    const items = ITEMS.filter(i=>i.c===cat.id && visible(i));
+    shown += items.length;
+    if(cat.group!==lastGroup){side += "<h4>"+cat.group+"</h4>"; lastGroup = cat.group;}
+    side += '<a href="#'+cat.id+'" data-s="'+cat.id+'">'+esc(cat.name)+'<small>'+items.length+'</small></a>';
+    if(!items.length) return;
+    html += '<section class="sec" id="'+cat.id+'"><h2>'+esc(cat.name)+'</h2><p class="desc">'+esc(cat.desc)+'</p><div class="grid">'+
+      items.map(i=>'<a class="card" href="'+i.u+'" target="_blank" rel="noopener"><b>'+esc(i.n)+'</b><p>'+esc(i.d)+'</p><div class="meta"><span class="tag l'+i.l+'">'+LV[i.l]+'</span></div></a>').join("")+
+      '</div></section>';
+  });
+  $("#sections").innerHTML = html;
+  $("#side").innerHTML = side;
+  $("#empty").style.display = shown ? "none" : "block";
+  $("#total").textContent = ITEMS.length + " free resources";
+}
+$("#q").addEventListener("input", e=>{term = e.target.value.trim().toLowerCase(); render();});
+document.querySelectorAll(".lv").forEach(b=>b.addEventListener("click",()=>{
+  level = b.dataset.l;
+  document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  render();
+}));
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && document.activeElement.tagName!=="INPUT"){e.preventDefault(); $("#q").focus();}
+});
+let amount = 20;
+function payHref(){
+  if(!PAY_LINK) return "#support";
+  if(PAY_MODE !== "snapscan") return PAY_LINK;
+  return PAY_LINK + (PAY_LINK.includes("?") ? "&" : "?") + "amount=" + Math.round(amount*100) + "&id=redshelf";
+}
+function updatePay(){
+  const ok = Number.isFinite(amount) && amount >= MIN_AMOUNT;
+  const a = $("#pay");
+  a.textContent = ok ? "Buy me a beer · R" + amount : "Minimum R" + MIN_AMOUNT;
+  a.setAttribute("aria-disabled", String(!ok));
+  a.style.opacity = ok ? "1" : ".5";
+  a.href = ok ? payHref() : "#support";
+  if(PAY_LINK && ok){a.target = "_blank"; a.rel = "noopener";}
+  $("#paynote").textContent = PAY_LINK ? "Opens a secure payment page. No account needed." : "Payment link coming soon.";
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  amount = Number(c.dataset.amt);
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===c));
+  $("#amt").value = "";
+  updatePay();
+}));
+$("#amt").addEventListener("input", e=>{
+  const v = Math.floor(Number(e.target.value));
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+  amount = v;
+  updatePay();
+});
+$("#pay").addEventListener("click", e=>{ if($("#pay").getAttribute("aria-disabled")==="true") e.preventDefault(); });
+if(CAMPAIGN_URL){
+  const c = $("#campaign"); c.hidden = false; c.href = CAMPAIGN_URL; c.target = "_blank"; c.rel = "noopener";
+}
+updatePay();
+render();
+</script>
+</body>
+</html>
